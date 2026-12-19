@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHARE | شير</title>
+<meta name="description" content="SHARE شير: منصة عربية لمشاركة روابط فيديوهات TikTok وYouTube وInstagram مع مجموعات ودردشة وإعجابات.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="SHARE | شير">
+<meta property="og:description" content="شارك الفيديوهات واكتشف المجتمعات بالعربية.">
+<meta property="og:type" content="website">
+<!-- Google AdSense: استبدل ca-pub-XXXXXXXXXXXXXXXX بمعرّف ناشرك بعد الموافقة -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#0b1020;--surface:#151f36;--surface2:#17243d;--header:#121b32;
+  --accent:#397bff;--accent-soft:#78aaff;--text:#f4f6ff;--muted:#9caaca;
+  --border:#293b5e;--input:#101a30;--danger:#e0605e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;min-height:100vh;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));
+}
+header{
+  position:sticky;top:0;z-index:10;background:var(--header);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:26px;font-weight:900;color:var(--accent-soft)}
+.logo span{color:#fff}
+.avatar{
+  background:linear-gradient(135deg,#3979ff,#9a52ff);border-radius:50%;
+  width:40px;height:40px;display:grid;place-items:center;font-weight:bold;
+}
+main{max-width:680px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:22px;margin:8px 0 10px}
+h3{margin:4px 0 8px;word-break:break-word}
+.muted{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:24px 10px}
+.search{
+  width:100%;padding:14px;border:1px solid var(--border);border-radius:14px;
+  background:#17223b;color:#fff;outline:none;margin:12px 0;font:inherit;
+}
+.banner{
+  padding:22px;border-radius:20px;margin-bottom:20px;
+  background:linear-gradient(120deg,#244eaa,#713ab7);
+}
+.banner h2{margin:0 0 8px}
+.card{
+  background:var(--surface);border:1px solid #253452;
+  border-radius:17px;padding:15px;margin-bottom:14px;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.group-card{
+  background:var(--surface2);border:1px solid #2c3d5e;
+  border-radius:16px;overflow:hidden;cursor:pointer;
+}
+.group-cover{
+  height:95px;display:grid;place-items:center;font-size:39px;
+  background:linear-gradient(135deg,#263f80,#713a9d);
+}
+.group-info{padding:12px}
+.group-info h3{margin:0 0 6px;font-size:16px}
+button{
+  border:0;padding:11px 14px;border-radius:11px;background:var(--accent);
+  color:#fff;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit;
+}
+button:active{opacity:.8}
+button.secondary{background:#293955;color:#dbe5ff}
+button.joined{background:#25334c;color:var(--accent-soft)}
+button.ghost{background:transparent;color:var(--muted);padding:6px 8px}
+button.danger{background:var(--danger)}
+button.like.liked{background:#7a2e3a}
+button.full{width:100%}
+.tabs{display:flex;gap:9px;overflow:auto;margin:15px 0}
+.tabs button{white-space:nowrap}
+.tabs button.on{background:var(--accent)}
+.tabs button:not(.on){background:#293955;color:#dbe5ff}
+input,textarea{
+  width:100%;padding:13px;border-radius:11px;border:1px solid #30415f;
+  background:var(--input);color:#fff;margin:7px 0;font:inherit;font-size:15px;
+}
+textarea{resize:vertical;min-height:75px}
+.post{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;padding:15px;margin:12px 0;
+}
+.post-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{
+  display:inline-block;background:#263958;color:var(--accent-soft);
+  font-size:12px;padding:3px 9px;border-radius:20px;
+}
+.post a{color:#8dbaff;overflow-wrap:anywhere;display:inline-block;margin:6px 0;font-weight:bold}
+.post-actions{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.ad{
+  border:1px dashed #63749b;padding:17px;text-align:center;
+  border-radius:12px;color:#aab7d2;margin:16px 0;
+}
+.chat{
+  background:var(--input);border-radius:13px;min-height:160px;max-height:300px;
+  overflow:auto;padding:12px;margin:12px 0;
+}
+.message{
+  background:#253755;border-radius:12px;padding:10px;margin:8px 0;
+  max-width:90%;overflow-wrap:anywhere;
+}
+.message.mine{background:#304e91;margin-right:auto}
+.message .time{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  background:var(--header);border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:8px 2px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));
+}
+.bottom button{background:transparent;color:#aab8d4;font-size:12px;padding:8px 5px;flex:1}
+.bottom button.selected{color:var(--accent-soft)}
+.back{margin-bottom:15px}
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:#2b3a5c;color:#fff;padding:10px 16px;border-radius:10px;
+  font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;
+  max-width:90%;text-align:center;
+}
+.toast.show{opacity:1}
+.confirm-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;
+  align-items:center;justify-content:center;z-index:40;padding:20px;
+}
+.confirm-bg.show{display:flex}
+.confirm-box{background:var(--surface);border-radius:16px;padding:20px;max-width:340px;width:100%}
+.confirm-box .row{display:flex;gap:10px;margin-top:14px}
+.confirm-box .row button{flex:1}
+@media(max-width:380px){
+  .grid{gap:8px}
+  .group-info{padding:9px}
+  .group-info h3{font-size:14px}
+}
+.ad-slot{margin:16px 0;min-height:90px;text-align:center}
+.site-footer{text-align:center;margin:30px 0 90px;padding:16px;border-top:1px solid var(--border)}
+.site-footer a{color:var(--accent-soft);margin:0 8px;font-size:14px}
+.site-footer p{margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SHARE <span>شير</span></div>
+  <div class="avatar" id="avatar">S</div>
+</header>
+
+<main>
+
+  <!-- الرئيسية -->
+  <section id="home" class="page active">
+    <div class="banner">
+      <h2 id="welcome">أهلاً بك في SHARE 🌍</h2>
+      <p>شارك فيديوهاتك واكتشف مجتمعات العالم.</p>
+      <button onclick="go('groups')">اكتشف المجموعات ←</button>
+    </div>
+
+    <div class="card">
+      <h3>شارك فيديو جديداً 🎬</h3>
+      <textarea id="desc" maxlength="300" placeholder="ماذا تريد أن تشارك؟"></textarea>
+      <input id="url" placeholder="رابط TikTok أو YouTube أو Instagram">
+      <button class="full" onclick="publish()">نشر المنشور</button>
+    </div>
+
+    <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    <h2>آخر المنشورات</h2>
+    <div id="feed"></div>
+  </section>
+
+  <!-- اكتشف المجموعات -->
+  <section id="groups" class="page">
+    <h2>اكتشف المجتمعات 🌍</h2>
+    <p class="muted">انضم إلى أي مجموعة بضغطة واحدة.</p>
+    <input class="search" id="groupSearch" placeholder="ابحث عن مجموعة..." oninput="renderGroups()">
+    <div class="tabs">
+      <button id="tabAll" class="on" onclick="filterGroups('all')">الكل</button>
+      <button id="tabJoined" onclick="filterGroups('joined')">مجموعاتي</button>
+    </div>
+    <div class="grid" id="groupGrid"></div>
+  </section>
+
+  <!-- صفحة المجموعة -->
+  <section id="groupPage" class="page">
+    <button class="secondary back" onclick="go('groups')">← رجوع</button>
+    <div class="banner">
+      <h2 id="groupTitle">المجموعة</h2>
+      <p id="groupDescription"></p>
+      <button id="groupJoin" onclick="toggleCurrentGroup()"></button>
+    </div>
+
+    <h3>منشورات المجموعة</h3>
+    <div class="card">
+      <textarea id="groupDesc" maxlength="300" placeholder="شارك شيئاً مع أعضاء المجموعة"></textarea>
+      <input id="groupUrl" placeholder="رابط الفيديو">
+      <button class="full" onclick="publishToGroup()">نشر في المجموعة</button>
+    </div>
+    <div id="groupPosts"></div>
+
+    <h3>💬 دردشة المجموعة</h3>
+    <div class="chat" id="chatBox"></div>
+    <input id="chatInput" maxlength="300" placeholder="اكتب رسالة...">
+    <button class="full" onclick="sendMessage()">إرسال الرسالة</button>
+  </section>
+
+  <!-- مجموعاتي -->
+  <section id="myGroups" class="page">
+    <h2>مجموعاتي 👥</h2>
+    <div id="joinedList"></div>
+  </section>
+
+  <!-- حسابي -->
+  <section id="profile" class="page">
+    <h2>حسابي</h2>
+    <div class="card">
+      <h3 id="welcome2">مرحباً بك في SHARE</h3>
+      <input id="nickname" maxlength="30" placeholder="اختر اسمك الظاهر" oninput="saveNickname()">
+      <p class="muted">تُحفظ بياناتك في متصفحك فقط، ولا يوجد تسجيل حساب حقيقي بعد.</p>
+    </div>
+    <div class="card">
+      <p>عدد المجموعات التي انضممت إليها: <strong id="statJoined">0</strong></p>
+      <p>عدد منشوراتك: <strong id="statPosts">0</strong></p>
+      <p>إجمالي الإعجابات على منشوراتك: <strong id="statLikes">0</strong></p>
+    </div>
+    <div class="card">
+      <button class="danger full" onclick="askClearAll()">حذف كل البيانات</button>
+    </div>
+  </section>
+
+<footer class="site-footer">
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="terms.html">شروط الاستخدام</a>
+  <a href="mailto:support@example.com">تواصل معنا</a>
+  <p class="muted">© SHARE شير</p>
+</footer>
+</main>
+
+<nav class="bottom">
+  <button data-page="home" class="selected" onclick="go('home')">🏠<br>الرئيسية</button>
+  <button data-page="groups" onclick="go('groups')">🌍<br>اكتشف</button>
+  <button data-page="myGroups" onclick="go('myGroups')">👥<br>مجموعاتي</button>
+  <button data-page="profile" onclick="go('profile')">👤<br>حسابي</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<div id="confirmBg" class="confirm-bg">
+  <div class="confirm-box">
+    <p id="confirmText"></p>
+    <div class="row">
+      <button class="secondary" onclick="closeConfirm(false)">إلغاء</button>
+      <button class="danger" onclick="closeConfirm(true)">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEYS = {
+  groups:'share.groups', joined:'share.joined', posts:'share.posts',
+  chats:'share.chats', liked:'share.liked', nick:'share.nick'
+};
+const ALLOWED = ['youtube.com','youtu.be','tiktok.com','instagram.com'];
+
+const defaultGroups = [
+  {id:1,name:"عالم الألعاب",emoji:"🎮",desc:"ألعاب ومنافسات وأصدقاء",members:1250},
+  {id:2,name:"كرة القدم",emoji:"⚽",desc:"كل ما يخص كرة القدم",members:3200},
+  {id:3,name:"عالم الضحك",emoji:"😂",desc:"أفضل المقاطع المضحكة",members:2800},
+  {id:4,name:"عالم الموسيقى",emoji:"🎵",desc:"الفن والموسيقى",members:900},
+  {id:5,name:"TikTok Stars",emoji:"📱",desc:"مشاركة روابط TikTok",members:1800},
+  {id:6,name:"YouTube World",emoji:"🎬",desc:"أفضل فيديوهات YouTube",members:2100},
+  {id:7,name:"أصدقاء العالم",emoji:"🌍",desc:"تعارف ودردشة عامة",members:4500},
+  {id:8,name:"عالم التقنية",emoji:"💻",desc:"التكنولوجيا والتطبيقات",members:1500},
+  {id:9,name:"عالم السيارات",emoji:"🚗",desc:"السيارات والأخبار",members:1100},
+  {id:10,name:"عالم الرياضة",emoji:"🏆",desc:"الرياضات المختلفة",members:1300}
+];
+
+function load(key, fallback){
+  try{ const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
+  catch(e){ return fallback; }
+}
+function store(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+}
+
+let groups = load(KEYS.groups, defaultGroups);
+let joined = load(KEYS.joined, []);
+let posts  = load(KEYS.posts, []);
+let chats  = load(KEYS.chats, {});
+let liked  = new Set(load(KEYS.liked, []));
+let current = null;
+let filter = 'all';
+let pendingConfirm = null;
+
+function saveAll(){
+  store(KEYS.groups, groups);
+  store(KEYS.joined, joined);
+  store(KEYS.posts, posts);
+  store(KEYS.chats, chats);
+  store(KEYS.liked, [...liked]);
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function askConfirm(text, action){
+  document.getElementById('confirmText').textContent = text;
+  pendingConfirm = action;
+  document.getElementById('confirmBg').classList.add('show');
+}
+function closeConfirm(ok){
+  document.getElementById('confirmBg').classList.remove('show');
+  if(ok && pendingConfirm) pendingConfirm();
+  pendingConfirm = null;
+}
+
+function platformOf(url){
+  try{
+    const h = new URL(url).hostname.replace(/^www\./,'');
+    if(h.includes('tiktok')) return 'TikTok';
+    if(h.includes('instagram')) return 'Instagram';
+    if(h.includes('youtube') || h==='youtu.be') return 'YouTube';
+  }catch(e){}
+  return 'فيديو';
+}
+
+function validUrl(value){
+  try{
+    const u = new URL(value);
+    if(u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+    const h = u.hostname.replace(/^www\./,'');
+    return ALLOWED.some(d => h === d || h.endsWith('.'+d));
+  }catch(e){ return false; }
+}
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navId = id === 'groupPage' ? 'groups' : id;
+  document.querySelectorAll('.bottom button').forEach(b=>{
+    b.classList.toggle('selected', b.dataset.page === navId);
+  });
+  if(id==='groups') renderGroups();
+  if(id==='myGroups') renderJoined();
+  if(id==='profile') renderProfile();
+  if(id==='home') renderFeed();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function filterGroups(value){
+  filter = value;
+  document.getElementById('tabAll').classList.toggle('on', value==='all');
+  document.getElementById('tabJoined').classList.toggle('on', value==='joined');
+  renderGroups();
+}
+
+function memberCount(g){
+  return g.members + (joined.includes(g.id) ? 1 : 0);
+}
+
+function renderGroups(){
+  const box = document.getElementById('groupGrid');
+  const q = document.getElementById('groupSearch').value.trim().toLowerCase();
+  box.innerHTML = '';
+  const list = groups.filter(g =>
+    (filter==='all' || joined.includes(g.id)) && g.name.toLowerCase().includes(q)
+  );
+  if(!list.length){
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">لا توجد مجموعات مطابقة.</div>';
+    return;
+  }
+  list.forEach(g => {
+    const isJoined = joined.includes(g.id);
+    const card = document.createElement('div');
+    card.className = 'group-card';
+
+    const cover = document.createElement('div');
+    cover.className = 'group-cover';
+    cover.textContent = g.emoji;
+
+    const info = document.createElement('div');
+    info.className = 'group-info';
+
+    const name = document.createElement('h3');
+    name.textContent = g.name;
+    const desc = document.createElement('p');
+    desc.className = 'muted';
+    desc.textContent = g.desc;
+    const count = document.createElement('p');
+    count.className = 'muted';
+    count.textContent = '👥 ' + memberCount(g) + ' عضو';
+
+    const btn = document.createElement('button');
+    btn.className = 'full ' + (isJoined ? 'joined' : '');
+    btn.textContent = isJoined ? 'تم الانضمام ✓' : 'انضمام +';
+    btn.onclick = e => { e.stopPropagation(); toggleJoin(g.id); };
+
+    info.append(name, desc, count, btn);
+    card.append(cover, info);
+    card.onclick = () => openGroup(g.id);
+    box.append(card);
+  });
+}
+
+function toggleJoin(id){
+  if(joined.includes(id)){
+    joined = joined.filter(x => x !== id);
+    toast('غادرت المجموعة');
+  }else{
+    joined.push(id);
+    toast('انضممت إلى المجموعة ✅');
+  }
+  saveAll();
+  renderGroups();
+  renderJoined();
+  if(current === id) updateJoinButton();
+}
+
+function openGroup(id){
+  current = id;
+  const g = groups.find(x => x.id === id);
+  document.getElementById('groupTitle').textContent = g.emoji + ' ' + g.name;
+  document.getElementById('groupDescription').textContent = g.desc;
+  updateJoinButton();
+  renderGroupPosts();
+  renderChat();
+  go('groupPage');
+}
+
+function updateJoinButton(){
+  document.getElementById('groupJoin').textContent =
+    joined.includes(current) ? 'مغادرة المجموعة' : 'الانضمام إلى المجموعة';
+}
+
+function toggleCurrentGroup(){
+  toggleJoin(current);
+}
+
+function addPost(desc, url, groupId){
+  if(!desc.trim()){ toast('اكتب وصفاً للفيديو'); return false; }
+  if(!validUrl(url)){ toast('ضع رابط فيديو صحيح من TikTok أو YouTube أو Instagram'); return false; }
+  posts.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    desc: desc.trim(), url, groupId, likes: 0,
+    author: localStorage.getItem(KEYS.nick) || 'مستخدم',
+    mine: true
+  });
+  saveAll();
+  return true;
+}
+
+function publish(){
+  const d = document.getElementById('desc');
+  const u = document.getElementById('url');
+  if(addPost(d.value, u.value.trim(), null)){
+    d.value = ''; u.value = '';
+    renderFeed();
+    toast('تم نشر المنشور ✅');
+  }
+}
+
+function publishToGroup(){
+  if(!joined.includes(current)){ toast('انضم إلى المجموعة أولاً'); return; }
+  const d = document.getElementById('groupDesc');
+  const u = document.getElementById('groupUrl');
+  if(addPost(d.value, u.value.trim(), current)){
+    d.value = ''; u.value = '';
+    renderGroupPosts();
+    toast('تم النشر في المجموعة ✅');
+  }
+}
+
+function toggleLike(id){
+  const p = posts.find(x => x.id === id);
+  if(!p) return;
+  if(liked.has(id)){ liked.delete(id); p.likes = Math.max(0, p.likes - 1); }
+  else { liked.add(id); p.likes++; }
+  saveAll();
+  renderFeed();
+  renderGroupPosts();
+  renderProfile();
+}
+
+function deletePost(id){
+  askConfirm('حذف هذا المنشور؟', () => {
+    posts = posts.filter(p => p.id !== id);
+    liked.delete(id);
+    saveAll();
+    renderFeed();
+    renderGroupPosts();
+    renderProfile();
+    toast('تم الحذف');
+  });
+}
+
+function createPost(p){
+  const card = document.createElement('div');
+  card.className = 'post';
+
+  const head = document.createElement('div');
+  head.className = 'post-head';
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = platformOf(p.url);
+  const meta = document.createElement('span');
+  meta.className = 'muted';
+  meta.textContent = 'بواسطة ' + (p.author || 'مستخدم');
+  head.append(badge, meta);
+
+  const title = document.createElement('h3');
+  title.textContent = p.desc;
+
+  const link = document.createElement('a');
+  link.href = p.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = '▶ مشاهدة الفيديو الأصلي';
+
+  const actions = document.createElement('div');
+  actions.className = 'post-actions';
+  const like = document.createElement('button');
+  like.className = 'like' + (liked.has(p.id) ? ' liked' : '');
+  like.textContent = (liked.has(p.id) ? '❤️ ' : '🤍 ') + p.likes;
+  like.onclick = () => toggleLike(p.id);
+  actions.append(like);
+
+  if(p.mine){
+    const del = document.createElement('button');
+    del.className = 'ghost';
+    del.textContent = 'حذف';
+    del.onclick = () => deletePost(p.id);
+    actions.append(del);
+  }
+
+  card.append(head, title, link, actions);
+  return card;
+}
+
+function renderFeed(){
+  const box = document.getElementById('feed');
+  box.innerHTML = '';
+  const list = posts.filter(p => p.groupId === null);
+  if(!list.length){
+    box.innerHTML = '<div class="empty">لا توجد منشورات بعد. كن أول من يشارك! 🎬</div>';
+    return;
+  }
+  list.forEach(p => box.append(createPost(p)));
+}
+
+function renderGroupPosts(){
+  const box = document.getElementById('groupPosts');
+  box.innerHTML = '';
+  const list = posts.filter(p => p.groupId === current);
+  if(!list.length){
+    box.innerHTML = '<div class="empty">لا توجد منشورات في هذه المجموعة بعد.</div>';
+    return;
+  }
+  list.forEach(p => box.append(createPost(p)));
+}
+
+function renderJoined(){
+  const box = document.getElementById('joinedList');
+  box.innerHTML = '';
+  const mine = groups.filter(g => joined.includes(g.id));
+  if(!mine.length){
+    box.innerHTML = '<div class="empty">لم تنضم إلى أي مجموعة بعد.</div>';
+    return;
+  }
+  mine.forEach(g => {
+    const b = document.createElement('button');
+    b.className = 'full';
+    b.style.marginBottom = '10px';
+    b.textContent = g.emoji + ' ' + g.name + ' ← فتح المجموعة';
+    b.onclick = () => openGroup(g.id);
+    box.append(b);
+  });
+}
+
+function sendMessage(){
+  if(!joined.includes(current)){ toast('انضم إلى المجموعة أولاً للدردشة'); return; }
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  if(!chats[current]) chats[current] = [];
+  chats[current].push({
+    text: msg,
+    author: localStorage.getItem(KEYS.nick) || 'مستخدم',
+    time: new Date().toLocaleTimeString('ar', {hour:'2-digit', minute:'2-digit'})
+  });
+  input.value = '';
+  saveAll();
+  renderChat();
+}
+
+function renderChat(){
+  const box = document.getElementById('chatBox');
+  box.innerHTML = '';
+  const list = chats[current] || [];
+  if(!list.length){
+    box.innerHTML = '<div class="empty">لا توجد رسائل بعد. ابدأ المحادثة!</div>';
+    return;
+  }
+  list.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'message mine';
+    div.textContent = m.text;
+    const t = document.createElement('span');
+    t.className = 'time';
+    t.textContent = (m.author || 'مستخدم') + ' · ' + m.time;
+    div.append(t);
+    box.append(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function saveNickname(){
+  const n = document.getElementById('nickname').value.trim();
+  try{ localStorage.setItem(KEYS.nick, n); }catch(e){}
+  renderProfile();
+  renderHeader();
+}
+
+function renderHeader(){
+  const nick = localStorage.getItem(KEYS.nick) || '';
+  document.getElementById('avatar').textContent = (nick || 'S').charAt(0).toUpperCase();
+  document.getElementById('welcome').textContent = nick ? 'أهلاً ' + nick + ' 👋' : 'أهلاً بك في SHARE 🌍';
+  document.getElementById('welcome2').textContent = nick ? 'مرحباً ' + nick + ' 👋' : 'مرحباً بك في SHARE';
+}
+
+function renderProfile(){
+  const mine = posts.filter(p => p.mine);
+  document.getElementById('statJoined').textContent = joined.length;
+  document.getElementById('statPosts').textContent = mine.length;
+  document.getElementById('statLikes').textContent = mine.reduce((s,p)=>s+p.likes,0);
+}
+
+function askClearAll(){
+  askConfirm('سيتم حذف كل المنشورات والدردشات والانضمامات. متأكد؟', () => {
+    groups = defaultGroups.slice();
+    joined = []; posts = []; chats = {}; liked = new Set();
+    saveAll();
+    renderGroups(); renderFeed(); renderJoined(); renderProfile();
+    toast('تم حذف البيانات');
+  });
+}
+
+document.getElementById('nickname').value = localStorage.getItem(KEYS.nick) || '';
+renderHeader();
+renderGroups();
+renderFeed();
+renderJoined();
+renderProfile();
+</script>
+</body>
+</html>
